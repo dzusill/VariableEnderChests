@@ -14,6 +14,7 @@
 * [Retrieval Inventory](features/retrieval-inventory.md)
 * [Safe Storage](features/safe-storage.md)
 * [Sounds](features/sounds.md)
+* [Ender Chest Sharing](features/share-preview.md)
 * [Converters](features/converters.md)
 
 ## Configuration

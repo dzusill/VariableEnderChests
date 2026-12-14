@@ -23,9 +23,17 @@ JAVA_HOME=/opt/homebrew/opt/openjdk@21 mvn -f pom.local.xml clean package   # ->
   Paper 26.3 build 151 it failed with `ITEMSTACK_BUKKITMIRROR`, which left every chest unreadable (and locked).
 - **Permission nodes stay `enderchest.*`** — the live server's LuckPerms groups use them.
 - Config changes go through `data/ConfigUpdater` (`config-version`), so owner values are kept.
+- **Ender chest sharing (`share/`, Paper only) never touches the live chest**: a share is a `ShareSnapshot` of marked
+  clones (`PreviewItems`), every click/drag/creative event under a `PreviewHolder` is cancelled at LOWEST and again at
+  HIGHEST (`PreviewGuard`), and a marked item outside a preview is deleted. Keep all three layers. Previews are closed
+  in `onDisable` (an unguarded open preview would hand out clones). Chat tokens are swapped by wrapping
+  `AsyncChatEvent#renderer()` at MONITOR, because EssentialsChat flattens `event.message()` to legacy text.
+- Unit tests cannot touch `Material#isAir`/`isItem`, `org.bukkit.Sound` or `OberonEnder` (registry/server needed):
+  use `PreviewItems.isAir` and keep loggers behind `ShareManager.logger()`.
 
 ## Test
 
-`mvn test` covers the SQL safety, the item container (`RawNbt`), sound parsing, the lid counter (`LidTracker`) and the
+`mvn test` covers the share guard (every click type/slot cancelled), share service, chat token replacement and the
+v9→v10 config update, plus the SQL safety, the item container (`RawNbt`), sound parsing, the lid counter (`LidTracker`) and the
 vanish check. Behaviour on a real server was checked on a local
 Paper 26.2 server with a probe plugin that loads every stored chest through the API.

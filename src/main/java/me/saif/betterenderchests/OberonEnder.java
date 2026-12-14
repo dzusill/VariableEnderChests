@@ -25,6 +25,9 @@ import me.saif.betterenderchests.lang.inventory.impl.OpenEnderchestPacketModifie
 import me.saif.betterenderchests.lang.inventory.packetinterceptor.PacketInterceptor;
 import me.saif.betterenderchests.lang.locale.LocaleLoader;
 import me.saif.betterenderchests.lang.locale.PlayerLocaleFinder;
+import me.saif.betterenderchests.share.ChatShareListener;
+import me.saif.betterenderchests.share.PreviewGuard;
+import me.saif.betterenderchests.share.ShareManager;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.configuration.InvalidConfigurationException;
@@ -73,6 +76,7 @@ public final class OberonEnder extends JavaPlugin {
     private PacketInterceptor packetInterceptor;
     private CommandManager commandManager;
     private PAPIEnderChestHook enderChestHook;
+    private ShareManager shareManager;
     private volatile Set<String> disabledWorlds;
 
     @Override
@@ -111,6 +115,7 @@ public final class OberonEnder extends JavaPlugin {
             return;
         }
         setupEnderChestManager();
+        setupShare();
         setupCommands();
         setupHooks();
         loadDisabledWorlds();
@@ -160,6 +165,29 @@ public final class OberonEnder extends JavaPlugin {
 
         this.commandManager.registerCommand(new EnderChestCommand(this, cmdName, aliases));
 
+        if (this.shareManager != null) {
+            String shareName = this.shareManager.settings().commandName;
+            this.commandManager.registerCommand(new EcShareCommand(this.shareManager, shareName, this.shareManager.settings().commandAliases));
+            this.shareManager.setCommandName(shareName);
+        }
+
+    }
+
+    // Ender chest preview sharing (/ecshare, [ec] in chat). The texts are Adventure components, so it needs Paper.
+    private void setupShare() {
+        try {
+            Class.forName("io.papermc.paper.event.player.AsyncChatEvent");
+        } catch (ClassNotFoundException e) {
+            this.getLogger().info("Ender chest sharing needs Paper, it is turned off on this server.");
+            return;
+        }
+        this.shareManager = new ShareManager(this);
+        Bukkit.getPluginManager().registerEvents(new PreviewGuard(this.shareManager), this);
+        Bukkit.getPluginManager().registerEvents(new ChatShareListener(this.shareManager), this);
+    }
+
+    public ShareManager getShareManager() {
+        return shareManager;
     }
 
     private void setupHooks() {
@@ -192,6 +220,8 @@ public final class OberonEnder extends JavaPlugin {
         this.reloadConfig();
         this.localeLoader.reload();
         this.enderChestManager.reloadSettings();
+        if (this.shareManager != null)
+            this.shareManager.reload();
         this.loadDisabledWorlds();
         return null;
     }
@@ -208,6 +238,10 @@ public final class OberonEnder extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        // first: once the listeners are gone an open preview would no longer be read-only
+        if (this.shareManager != null)
+            this.shareManager.closeAllPreviews();
+
         if (this.enderChestManager != null)
             this.enderChestManager.finishUp();
 

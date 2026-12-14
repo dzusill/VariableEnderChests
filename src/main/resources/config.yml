@@ -1,5 +1,5 @@
 #Do not change this manually, this is to keep track of config changes.
-config-version: 9
+config-version: 10
 
 #If mysql is set to false, database defaults to a data.db file
 #Do not set mysql to true unless you have a mysql database set up
@@ -80,3 +80,86 @@ sounds:
 #nobody around sees the lid move or hears it. The vanished player still hears the sounds above.
 vanish:
   silent-open: true
+
+#Ender chest preview sharing (needs Paper). Players type [ec] in chat or use /ecshare, others click the text and get a
+#read-only copy of the chest: nothing can be taken, moved or duplicated, and the owner's real chest is never touched.
+#All texts and colours are in the lang files (lang/english.yml, section 'share'). Changes apply on /oberonender reload,
+#except command.name and command.aliases (restart).
+share:
+  enabled: true
+  command:
+    name: 'ecshare'
+    aliases:
+      - 'shareec'
+      - 'ecs'
+    #false: '/ecshare' alone does not post to chat; [ec] in chat and '/ecshare <player>' still work.
+    public-broadcast: true
+  chat:
+    enabled: true
+    #Words replaced by the clickable ender chest in chat (any upper/lower case).
+    tokens:
+      - '[ec]'
+      - '[enderchest]'
+      - '[echest]'
+    #How many tokens in one message become clickable; the rest stays plain text.
+    max-tokens-per-message: 1
+  #Time between two shares of one player (enderchest.share.bypass-cooldown skips it). 0 = no cooldown.
+  cooldown-seconds: 30
+  #How long a share can be opened. Shares are kept in memory only, a restart removes them.
+  expire-seconds: 600
+  #Active shares per player; sharing again drops the oldest one.
+  max-active-per-player: 3
+  #Allow sharing an empty ender chest.
+  allow-empty: false
+  #Players in creative mode cannot open previews.
+  block-creative-viewers: true
+  #Close an open preview when the viewer changes world.
+  close-on-world-change: true
+  #Tell the owner when someone opens their share (once per viewer and share).
+  notify-owner-on-view: false
+  #How many item types the hover text lists (<top-items> in the lang file). 0 = none.
+  hover-top-items: 5
+  #Write every share to the console.
+  log-shares: true
+  #Right-click a shulker box or bundle in a preview to see its contents (also read-only).
+  nested-preview:
+    shulker-boxes: true
+    bundles: true
+    #How deep previews can go (bundle in a shulker in the chest = 2).
+    max-depth: 3
+  gui:
+    #Extra bottom row with the owner's head and a close button. Not added when the chest has 6 rows.
+    #Shulker/bundle previews always have it, the back button lives there.
+    control-row: true
+    #Item for the empty slots of that row, AIR for nothing.
+    filler: 'BLACK_STAINED_GLASS_PANE'
+    #Slots 0-8 inside the control row.
+    info-item:
+      enabled: true
+      #PLAYER_HEAD shows the owner's skin.
+      material: 'PLAYER_HEAD'
+      slot: 4
+    close-button:
+      enabled: true
+      material: 'BARRIER'
+      slot: 8
+    back-button:
+      material: 'ARROW'
+      slot: 0
+  #Same format as 'sounds' above. share: played to the owner, open: to the viewer, denied: when an action is refused.
+  sounds:
+    share:
+      enabled: true
+      sound: 'ENTITY_EXPERIENCE_ORB_PICKUP'
+      volume: 0.6
+      pitch: 1.4
+    open:
+      enabled: true
+      sound: 'BLOCK_ENDER_CHEST_OPEN'
+      volume: 0.8
+      pitch: 1.2
+    denied:
+      enabled: true
+      sound: 'ENTITY_VILLAGER_NO'
+      volume: 0.8
+      pitch: 1.0

@@ -32,6 +32,10 @@ Under `configurable:`. Every message is a list of lines and supports `&` colors.
 | `enderchest-command-messages.*` | `/enderchest` denied or world disabled |
 | `retrieval-command-messages.*` | `/retrieveender` denied or nothing to retrieve |
 | `command-usage`, `command-console-only` | usage and console-only notices |
+| `share.*` | everything of [Ender Chest Sharing](../features/share-preview.md): the chat token, hover, clickable button, all messages and the preview GUI texts (`share.gui.*`) |
+
+Hex colours work as `&#RRGGBB` or `<#RRGGBB>`. A share message set to `''` is not sent. New keys are added to your lang
+files on start with the English text; translate them there.
 
 The `internal:` section (converter, clear and console messages) is meant for translation only.
 

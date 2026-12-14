@@ -11,6 +11,7 @@ It is the Oberon build of [VariableEnderChests](https://github.com/minion325/Var
 - 📦 **Permission-sized chests** — `enderchest.size.1` … `enderchest.size.6` give 9–54 slots. The highest node wins, `default-rows` covers everyone else.
 - 🔒 **Never wipes a chest** — if stored items cannot be read, the chest is locked and never saved over. See [Safe Storage](features/safe-storage.md).
 - 🎒 **Retrieval inventory** — items above a player's current row count are not lost when their rank drops; `/retrieveender` brings them back.
+- 👀 **Ender chest sharing** — `[ec]` in chat or `/ecshare` shows others a clickable, read-only copy of your chest, shulker boxes and bundles included. Nothing can be taken or duplicated. See [Ender Chest Sharing](features/share-preview.md). *(Paper)*
 - 🔊 **Configurable sounds** — separate open/close sounds for the chest block and for the command, resource-pack sounds included.
 - 👻 **Vanish support** — staff in PremiumVanish, SuperVanish, EssentialsX or CMI vanish open the chest block without moving its lid. See [Integrations](integrations.md).
 - 🚫 **World and item rules** — disable the plugin per world, blacklist materials.

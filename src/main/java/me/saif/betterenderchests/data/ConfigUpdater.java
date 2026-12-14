@@ -3,16 +3,24 @@ package me.saif.betterenderchests.data;
 import de.tr7zw.changeme.nbtapi.utils.MinecraftVersion;
 import me.saif.betterenderchests.OberonEnder;
 
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.YamlConfiguration;
+
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Locale;
 
 public class ConfigUpdater {
 
     private OberonEnder plugin;
 
-    private final int latest = 9;
+    private final int latest = 10;
 
     private int current;
 
@@ -170,6 +178,50 @@ public class ConfigUpdater {
             this.current++;
 
             this.plugin.saveConfig();
+        }
+
+        //from 9 -> 10: ender chest preview sharing, the whole 'share' section comes from the bundled config.yml
+        if (this.current == 9) {
+            this.plugin.getConfig().set("config-version", 10);
+            copyMissingFromBundled("share");
+
+            this.current++;
+
+            this.plugin.saveConfig();
+        }
+    }
+
+    /**
+     * Adds every key under {@code path} that the owner's config does not have yet, with its value and comments from
+     * the config.yml inside the jar. Keys the owner already has are never touched.
+     */
+    private void copyMissingFromBundled(String path) {
+        InputStream stream = this.plugin.getResource("config.yml");
+        if (stream == null)
+            return;
+        YamlConfiguration bundled = YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
+        copyMissing(this.plugin.getConfig(), bundled, path, MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_18_R1));
+    }
+
+    static void copyMissing(ConfigurationSection target, YamlConfiguration bundled, String path, boolean comments) {
+        List<String> keys = new ArrayList<>();
+        keys.add(path);
+        ConfigurationSection section = bundled.getConfigurationSection(path);
+        if (section != null) {
+            for (String key : section.getKeys(true))
+                keys.add(path + "." + key);
+        }
+
+        for (String key : keys) {
+            if (bundled.isConfigurationSection(key)) {
+                if (!target.isSet(key))
+                    target.createSection(key);
+            } else if (!target.isSet(key)) {
+                target.set(key, bundled.get(key));
+            }
+
+            if (comments && target.getComments(key).isEmpty() && !bundled.getComments(key).isEmpty())
+                target.setComments(key, bundled.getComments(key));
         }
     }
 

@@ -35,6 +35,24 @@ permissions:
   enderchest.clear:
     description: Clear the ender chest of a player.
     default: op
+  enderchest.share:
+    description: Share a read-only preview of your ender chest ([ec] in chat, /ecshare).
+    default: true
+  enderchest.share.view:
+    description: Open ender chest previews other players shared.
+    default: true
+  enderchest.share.private:
+    description: Share your ender chest with a single player (/ecshare <player>).
+    default: true
+  enderchest.share.bypass-cooldown:
+    description: Share without the cooldown.
+    default: op
+  enderchest.share.admin:
+    description: List all active shares, remove the shares of others and open private shares (/ecshare list, /ecshare revoke <player>).
+    default: op
+  enderchest.share.alert:
+    description: Get a message when a copied preview item is found outside a preview and removed.
+    default: op
   enderchest.size.1:
     description: Ender chest with 1 row (9 slots).
     default: op

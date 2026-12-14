@@ -52,6 +52,90 @@ configurable:
     - '&cYou can only use this command from the console.'
   command-usage: '&cUsage: <command>'
 
+  # Ender chest preview sharing ([ec] in chat and /ecshare). Times, sounds and items are in config.yml (share).
+  # Colours: &a, &l ... and hex as &#RRGGBB or <#RRGGBB>. Set a message to '' to turn it off.
+  # <player> is the owner of the shared chest everywhere below, unless noted otherwise.
+  share:
+    # The text that replaces [ec] in chat. Hover and click are added automatically.
+    chat-token: '&5[&d<player>''s Ender Chest&5]'
+    # The clickable part (<button>) of the messages below.
+    button: '&d&n[View]'
+    # Hover text of the chat token and the button. <items> items, <stacks> stacks, <rows> rows.
+    # A line that is exactly <top-items> becomes the list of the most common items (share.hover-top-items in config.yml).
+    hover:
+      - '&d<player>''s Ender Chest'
+      - '&7Items: &f<items> &8(<stacks> stacks)'
+      - '<top-items>'
+      - ''
+      - '&eClick to preview'
+    hover-item-line: '&8- &f<amount>x &7<item>'
+    hover-more: '&8and <more> more...'
+    # /ecshare posts this to everybody.
+    broadcast: '&d<player> &7is sharing their ender chest: <button>'
+    # /ecshare <player>: <target> is the receiver.
+    private-sent: '&7You shared your ender chest with &d<target>&7: <button>'
+    private-received: '&d<player> &7shared their ender chest with you: <button>'
+    # <time> uses time-minutes / time-seconds below.
+    cooldown: '&cPlease wait &f<time> &cbefore sharing your ender chest again.'
+    empty: '&cYour ender chest is empty, there is nothing to share.'
+    expired: '&cThis ender chest preview has expired.'
+    not-allowed: '&cThis ender chest was shared with someone else.'
+    no-permission: '&cYou do not have permission to share your ender chest.'
+    no-permission-view: '&cYou do not have permission to view shared ender chests.'
+    no-permission-private: '&cYou do not have permission to share your ender chest with a single player.'
+    no-permission-admin: '&cYou do not have permission to manage the shares of other players.'
+    creative-blocked: '&cYou cannot open ender chest previews in creative mode.'
+    disabled: '&cEnder chest sharing is disabled.'
+    # When share.command.public-broadcast is false. <command> is the command typed.
+    broadcast-disabled: '&cType &f[ec] &cin chat or use &f/<command> <player> &cto share your ender chest.'
+    cannot-share-self: '&cYou cannot share your ender chest with yourself.'
+    player-offline: '&c<player> is not online.'
+    # <count> shares removed.
+    revoked: '&7Removed &f<count> &7of your active ender chest shares.'
+    revoked-other: '&7Removed &f<count> &7active ender chest shares of &d<player>&7.'
+    # share.notify-owner-on-view in config.yml. <viewer> opened the share.
+    owner-notify: '&d<viewer> &7is looking at your shared ender chest.'
+    usage:
+      - '&d/<command> &7- share your ender chest in chat'
+      - '&d/<command> <player> &7- share it with one player'
+      - '&d/<command> revoke &7- remove your active shares'
+      - '&7You can also type &d[ec] &7in chat.'
+    usage-admin:
+      - '&d/<command> list &7- all active shares'
+      - '&d/<command> revoke <player> &7- remove the shares of a player'
+    list-header: '&dActive ender chest shares: &f<count>'
+    # <type> is list-public or list-private.
+    list-entry: '&8- &f<player> &8(<id>) &7<type>&7, expires in &f<time>'
+    list-public: 'public'
+    list-private: 'private to <target>'
+    list-empty: '&7There are no active ender chest shares.'
+    # Staff with enderchest.share.alert. <player> had the copied item, <amount> items were removed.
+    leak-alert: '&c[OberonEnder] Removed &f<amount> &ccopied preview item(s) from &f<player>&c. Nothing was lost, but please report how it happened.'
+    time-minutes: '<minutes>m <seconds>s'
+    time-seconds: '<seconds>s'
+    gui:
+      # <items> items, <rows> rows.
+      title: '&8<player>''s Ender Chest &7(preview)'
+      # Shulker box / bundle opened inside a preview. <item> is its name.
+      nested-title: '&8<item> &7(preview)'
+      # Owner's head in the bottom row. <age> since it was shared, <time> until it expires.
+      info-name: '&d<player>'
+      info-lore:
+        - '&7Items: &f<items>'
+        - '&7Shared &f<age> &7ago'
+        - '&7Expires in &f<time>'
+        - ''
+        - '&8Read-only preview'
+      close-name: '&cClose'
+      close-lore: '&7Close the preview'
+      back-name: '&eBack'
+      back-lore: '&7Back to the previous view'
+      filler-name: ' '
+      # Added under shulker boxes and bundles that can be opened. '' to add nothing.
+      nested-hint:
+        - ''
+        - '&eRight-click to look inside'
+
 
 # These are meant for translation only
 internal:
