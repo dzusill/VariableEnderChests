@@ -1,6 +1,6 @@
 # Ender Chest Sharing
 
-Players show their ender chest to others without giving anything away. Type `[ec]` in chat (or use `/ecshare`) and the
+Players show their ender chest to others without giving anything away. Type `:ec:` in chat (or use `/ecshare`) and the
 token turns into clickable text. Anyone who clicks it gets a **read-only copy** of the chest.
 
 Needs **Paper** (or a fork). On Spigot the feature turns itself off.
@@ -9,12 +9,12 @@ Needs **Paper** (or a fork). On Spigot the feature turns itself off.
 
 | What | Result |
 |---|---|
-| `[ec]` in a chat message | the token becomes `[Adam's Ender Chest]`: hover for a summary, click to open |
+| `:ec:` in a chat message | the token becomes `[Adam's Ender Chest]`: hover for a summary, click to open |
 | `/ecshare` | posts "Adam is sharing their ender chest: [View]" to everybody |
 | `/ecshare <player>` | only that player gets the clickable message |
 | `/ecshare revoke` | old links stop working |
 
-`[ec]`, `[enderchest]` and `[echest]` work in any upper or lower case. Hovering the text shows the item count and the
+`:ec:`, `[enderchest]` and `[echest]` work in any upper or lower case. Hovering the text shows the item count and the
 most common items. Inside the preview, **right-click a shulker box or bundle** to see what is in it. The **Back** button
 returns to the chest, **Close** closes it.
 

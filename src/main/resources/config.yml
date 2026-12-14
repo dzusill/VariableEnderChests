@@ -81,7 +81,7 @@ sounds:
 vanish:
   silent-open: true
 
-#Ender chest preview sharing (needs Paper). Players type [ec] in chat or use /ecshare, others click the text and get a
+#Ender chest preview sharing (needs Paper). Players type :ec: in chat or use /ecshare, others click the text and get a
 #read-only copy of the chest: nothing can be taken, moved or duplicated, and the owner's real chest is never touched.
 #All texts and colours are in the lang files (lang/english.yml, section 'share'). Changes apply on /oberonender reload,
 #except command.name and command.aliases (restart).
@@ -92,13 +92,13 @@ share:
     aliases:
       - 'shareec'
       - 'ecs'
-    #false: '/ecshare' alone does not post to chat; [ec] in chat and '/ecshare <player>' still work.
+    #false: '/ecshare' alone does not post to chat; :ec: in chat and '/ecshare <player>' still work.
     public-broadcast: true
   chat:
     enabled: true
     #Words replaced by the clickable ender chest in chat (any upper/lower case).
     tokens:
-      - '[ec]'
+      - ':ec:'
       - '[enderchest]'
       - '[echest]'
     #How many tokens in one message become clickable; the rest stays plain text.

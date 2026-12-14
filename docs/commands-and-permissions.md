@@ -44,7 +44,7 @@ Opens the chest of *other player* (default: *player*) for the online *player*.
 | `enderchest.reload` | op | `/oberonender reload` |
 | `enderchest.debug` | op | `/vecdebug` |
 | `enderchest.size.1` … `enderchest.size.6` | op | chest of 1–6 rows, highest wins |
-| `enderchest.share` | **true** | share a preview (`[ec]` in chat, `/ecshare`) |
+| `enderchest.share` | **true** | share a preview (`:ec:` in chat, `/ecshare`) |
 | `enderchest.share.view` | **true** | open previews others shared |
 | `enderchest.share.private` | **true** | `/ecshare <player>` |
 | `enderchest.share.bypass-cooldown` | op | share without the cooldown |

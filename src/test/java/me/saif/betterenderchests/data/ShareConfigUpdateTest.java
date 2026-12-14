@@ -40,7 +40,7 @@ class ShareConfigUpdateTest {
         assertEquals(4, owner.getInt("default-rows"));
         assertTrue(owner.getBoolean("share.enabled"));
         assertEquals(30, owner.getInt("share.cooldown-seconds"));
-        assertEquals(List.of("[ec]", "[enderchest]", "[echest]"), owner.getStringList("share.chat.tokens"));
+        assertEquals(List.of(":ec:", "[enderchest]", "[echest]"), owner.getStringList("share.chat.tokens"));
         assertEquals("BARRIER", owner.getString("share.gui.close-button.material"));
         assertFalse(owner.getComments("share").isEmpty(), "the section comment explains the feature");
         assertFalse(owner.getComments("share.cooldown-seconds").isEmpty());

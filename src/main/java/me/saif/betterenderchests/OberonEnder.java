@@ -173,7 +173,7 @@ public final class OberonEnder extends JavaPlugin {
 
     }
 
-    // Ender chest preview sharing (/ecshare, [ec] in chat). The texts are Adventure components, so it needs Paper.
+    // Ender chest preview sharing (/ecshare, :ec: in chat). The texts are Adventure components, so it needs Paper.
     private void setupShare() {
         try {
             Class.forName("io.papermc.paper.event.player.AsyncChatEvent");

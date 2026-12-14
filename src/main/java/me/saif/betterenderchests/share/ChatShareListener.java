@@ -16,7 +16,7 @@ import org.bukkit.event.Listener;
 import java.util.regex.Pattern;
 
 /**
- * Turns {@code [ec]} in a chat message into the clickable ender chest preview.
+ * Turns {@code :ec:} in a chat message into the clickable ender chest preview.
  * <p>
  * Runs at MONITOR so the message is final: a message another plugin blocked (OberonChat filter, ChatLocker, mutes)
  * never creates a share. The chat format plugin (EssentialsChat on Oberon) flattens the message to legacy text,

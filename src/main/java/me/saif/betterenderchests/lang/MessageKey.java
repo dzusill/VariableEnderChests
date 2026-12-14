@@ -29,7 +29,7 @@ public enum MessageKey {
     ENDERCHEST_6_ROWS("configurable.enderchest-names.6-rows","&7<player>'s Enderchest"),
     RETRIEVAL_NAME("configurable.enderchest-names.retrieval", "&7<player>'s Lost EnderchestItems"),
 
-    // Ender chest preview sharing (/ecshare and [ec] in chat). A message whose lines are all empty is not sent.
+    // Ender chest preview sharing (/ecshare and :ec: in chat). A message whose lines are all empty is not sent.
     SHARE_CHAT_TOKEN("configurable.share.chat-token", "&5[&d<player>'s Ender Chest&5]"),
     SHARE_BUTTON("configurable.share.button", "&d&n[View]"),
     SHARE_HOVER("configurable.share.hover", "&d<player>'s Ender Chest", "&7Items: &f<items> &8(<stacks> stacks)", "<top-items>", "", "&eClick to preview"),
@@ -48,7 +48,7 @@ public enum MessageKey {
     SHARE_NO_PERMISSION_ADMIN("configurable.share.no-permission-admin", "&cYou do not have permission to manage the shares of other players."),
     SHARE_CREATIVE_BLOCKED("configurable.share.creative-blocked", "&cYou cannot open ender chest previews in creative mode."),
     SHARE_DISABLED("configurable.share.disabled", "&cEnder chest sharing is disabled."),
-    SHARE_BROADCAST_DISABLED("configurable.share.broadcast-disabled", "&cType &f[ec] &cin chat or use &f/<command> <player> &cto share your ender chest."),
+    SHARE_BROADCAST_DISABLED("configurable.share.broadcast-disabled", "&cType &f:ec: &cin chat or use &f/<command> <player> &cto share your ender chest."),
     SHARE_SELF("configurable.share.cannot-share-self", "&cYou cannot share your ender chest with yourself."),
     SHARE_PLAYER_OFFLINE("configurable.share.player-offline", "&c<player> is not online."),
     SHARE_REVOKED("configurable.share.revoked", "&7Removed &f<count> &7of your active ender chest shares."),
@@ -58,7 +58,7 @@ public enum MessageKey {
             "&d/<command> &7- share your ender chest in chat",
             "&d/<command> <player> &7- share it with one player",
             "&d/<command> revoke &7- remove your active shares",
-            "&7You can also type &d[ec] &7in chat."),
+            "&7You can also type &d:ec: &7in chat."),
     SHARE_USAGE_ADMIN("configurable.share.usage-admin",
             "&d/<command> list &7- all active shares",
             "&d/<command> revoke <player> &7- remove the shares of a player"),

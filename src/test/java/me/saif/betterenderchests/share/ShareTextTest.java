@@ -56,6 +56,13 @@ class ShareTextTest {
     }
 
     @Test
+    void colonTokenIsMatchedLiterally() {
+        Pattern pattern = ShareText.tokenPattern(List.of(":ec:", "[enderchest]"));
+        Component result = ShareText.replaceTokens(Component.text("look :EC: here, not ec or :ec"), pattern, 1, button);
+        assertEquals("look BUTTON here, not ec or :ec", plain(result));
+    }
+
+    @Test
     void tokenInsideAFormattedChatLineIsReplaced() {
         // what EssentialsChat renders: prefix, name and message as separate components
         Component line = Component.text("[Member] ", NamedTextColor.GRAY)

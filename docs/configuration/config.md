@@ -86,7 +86,7 @@ shipped config.yml.
 | `share.command.name` / `.aliases` | `ecshare` / `shareec`, `ecs` | command names (**restart**) |
 | `share.command.public-broadcast` | `true` | `false`: `/ecshare` alone does not post to chat |
 | `share.chat.enabled` | `true` | replace tokens in chat |
-| `share.chat.tokens` | `[ec]`, `[enderchest]`, `[echest]` | words that become the clickable chest |
+| `share.chat.tokens` | `:ec:`, `[enderchest]`, `[echest]` | words that become the clickable chest |
 | `share.chat.max-tokens-per-message` | `1` | tokens per message that become clickable |
 | `share.cooldown-seconds` | `30` | time between shares (0 = none) |
 | `share.expire-seconds` | `600` | how long a share can be opened |

@@ -52,11 +52,11 @@ configurable:
     - '&cYou can only use this command from the console.'
   command-usage: '&cUsage: <command>'
 
-  # Ender chest preview sharing ([ec] in chat and /ecshare). Times, sounds and items are in config.yml (share).
+  # Ender chest preview sharing (:ec: in chat and /ecshare). Times, sounds and items are in config.yml (share).
   # Colours: &a, &l ... and hex as &#RRGGBB or <#RRGGBB>. Set a message to '' to turn it off.
   # <player> is the owner of the shared chest everywhere below, unless noted otherwise.
   share:
-    # The text that replaces [ec] in chat. Hover and click are added automatically.
+    # The text that replaces :ec: in chat. Hover and click are added automatically.
     chat-token: '&5[&d<player>''s Ender Chest&5]'
     # The clickable part (<button>) of the messages below.
     button: '&d&n[View]'
@@ -87,7 +87,7 @@ configurable:
     creative-blocked: '&cYou cannot open ender chest previews in creative mode.'
     disabled: '&cEnder chest sharing is disabled.'
     # When share.command.public-broadcast is false. <command> is the command typed.
-    broadcast-disabled: '&cType &f[ec] &cin chat or use &f/<command> <player> &cto share your ender chest.'
+    broadcast-disabled: '&cType &f:ec: &cin chat or use &f/<command> <player> &cto share your ender chest.'
     cannot-share-self: '&cYou cannot share your ender chest with yourself.'
     player-offline: '&c<player> is not online.'
     # <count> shares removed.
@@ -99,7 +99,7 @@ configurable:
       - '&d/<command> &7- share your ender chest in chat'
       - '&d/<command> <player> &7- share it with one player'
       - '&d/<command> revoke &7- remove your active shares'
-      - '&7You can also type &d[ec] &7in chat.'
+      - '&7You can also type &d:ec: &7in chat.'
     usage-admin:
       - '&d/<command> list &7- all active shares'
       - '&d/<command> revoke <player> &7- remove the shares of a player'
