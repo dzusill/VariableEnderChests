@@ -36,7 +36,7 @@ permissions:
     description: Clear the ender chest of a player.
     default: op
   enderchest.share:
-    description: Share a read-only preview of your ender chest (:ec: in chat, /ecshare).
+    description: 'Share a read-only preview of your ender chest (:ec: in chat, /ecshare).'
     default: true
   enderchest.share.view:
     description: Open ender chest previews other players shared.
